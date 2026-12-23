@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-mcp-inspector",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Search the tools of every MCP server you can see in Pi Roam.",
 	"license": "MIT",
 	"author": "Hannes Oberreiter",
@@ -36,6 +36,7 @@
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
 		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 test/inventory.test.ts test/naming.test.ts",
 		"test:page": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=120000 --test-force-exit \"test/*.test.tsx\"",
-		"test:browser": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit test/browser.test.ts"
+		"test:browser": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit test/browser.test.ts",
+		"demo": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit scripts/demo.ts"
 	}
 }

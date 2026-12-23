@@ -4,9 +4,12 @@
 // tools' schemas and calls are the agents' (Use), so the inspector shows neither.
 
 import { Container, CopyButton, Heading, Stack, Text } from "@earendil-works/elanor-react";
-import { PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { mayMake, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { McpServerKind } from "@earendil-works/pi-roam/v1/mcp";
 import {
+	ActionRow,
+	AddIcon,
+	AddThing,
 	type AppProps,
 	BuildIcon,
 	ErrorLine,
@@ -39,6 +42,9 @@ const MAX_ROWS = 200;
 
 /** What Global gives: its own id, which links need (`PI_WORKSPACE` only holds it). */
 const INFO = ["info"] as const;
+
+/** What a place says the reader may make there. */
+const MAKES = ["makes"] as const;
 
 /** The app: the place the address is at, Global at home. */
 export function InspectorScreen({ path }: AppProps) {
@@ -131,10 +137,35 @@ function Inventory({ workspace }: { readonly workspace: WorkspaceId }) {
 						);
 					})}
 				</RowList>
+				<AddServer workspace={workspace} />
 				{rows.length === 0 ? <RowNote>{t("noServers")}</RowNote> : null}
 				{hidden > 0 ? <RowNote>{t("hidden", hidden)}</RowNote> : null}
 			</section>
 			{rows.length === 0 ? null : <Tools loading={loading} tools={tools} workspace={workspace} />}
+		</>
+	);
+}
+
+/** Adds a server at `workspace` through Pi Roam's own form; nothing for a reader who may not add one there. */
+function AddServer({ workspace }: { readonly workspace: WorkspaceId }) {
+	const { t } = useMessages(messages);
+	const place = useWorkspace(workspace, MAKES);
+	const [adding, setAdding] = useState(false);
+	const close = () => setAdding(false);
+	if (place.kind !== "ready" || !mayMake(place.held.data.makes, McpServerKind)) return null;
+	return (
+		<>
+			<RowList>
+				<ActionRow
+					data={{ "data-inspector-add": "" }}
+					Icon={AddIcon}
+					label={t("addServer")}
+					onChoose={() => setAdding(true)}
+				/>
+			</RowList>
+			{adding ? (
+				<AddThing onAdded={close} onClose={close} start={{ kind: McpServerKind.name }} workspace={workspace} />
+			) : null}
 		</>
 	);
 }
@@ -225,7 +256,7 @@ function ToolSheet({
 						) : (
 							<ValueRow
 								control={<CopyButton aria-label={t("copy")} copiedLabel={t("copied")} value={tool.callName} />}
-								label={<code style={{ overflowWrap: "anywhere" }}>{tool.callName}</code>}
+								label={<code className={styles.callName}>{tool.callName}</code>}
 							/>
 						)}
 					</RowList>

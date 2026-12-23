@@ -4,10 +4,18 @@ import { createInterface } from "node:readline";
 const SETS = {
 	code: [
 		{ name: "create_issue", description: "Opens an issue in a repository." },
-		{ name: "search", description: "Searches code." },
+		{ name: "list_pull_requests", description: "Lists a repository's pull requests." },
 		{ name: "merge" },
+		{ name: "search", description: "Searches code, commits and repositories." },
 	],
-	tracker: [{ name: "search", description: "Searches issues." }],
+	tracker: [
+		{ name: "search", description: "Searches projects and teams." },
+		{
+			name: "search_issues",
+			description: "Finds issues by text, state or assignee.\nReturns at most 50 issues, the newest first.",
+		},
+		{ name: "update_issue", description: "Changes an issue's title, state or assignee." },
+	],
 };
 const [, , set] = process.argv;
 const answer = (id, result) => process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", id, result })}\n`);

@@ -1,7 +1,7 @@
 // The app on page stand-ins, with only Read on its servers: what a person has.
 import assert from "node:assert/strict";
 import { afterEach, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { BACKGROUND_CONTEXT as context, type KindName } from "@earendil-works/pi-roam/v1";
 import { McpServerKind, type McpStatus } from "@earendil-works/pi-roam/v1/mcp";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
 import { type PageStandIns, pageStandIns, standIn, standInValue } from "@earendil-works/pi-roam/v1/testing/page";
@@ -33,7 +33,10 @@ function Page() {
 let status: ReturnType<typeof standInValue<McpStatus>>;
 let page: PageStandIns;
 /** Opens the page at `address`. */
-async function open(address = `/?app=${InspectorApp}`, { empty = false, hidden = false } = {}) {
+async function open(
+	address = `/?app=${InspectorApp}`,
+	{ empty = false, hidden = false, makes = [McpServerKind.name] as KindName[] } = {},
+) {
 	status = standInValue<McpStatus>({ kind: "connected" });
 	page = await pageStandIns(
 		{
@@ -41,6 +44,7 @@ async function open(address = `/?app=${InspectorApp}`, { empty = false, hidden =
 				workspace: pi,
 				kind: ids.kind("pi.things.pi"),
 				name: "Root",
+				makes,
 				things: empty
 					? []
 					: [
@@ -167,5 +171,13 @@ it("says when nothing matches", async () => {
 	await waitFor(() => assert.equal(shown().length, 3));
 	await page.user.type(page.screen.getByPlaceholderText("Search tools"), "zebra");
 	await page.screen.findByText("No matching tools.");
+	assert.deepEqual(page.errors, []);
+});
+
+it("offers to add a server only where the reader may", async () => {
+	await open();
+	await page.screen.findByText("Add MCP server");
+	page.behavior.setMakes(pi, []);
+	await waitFor(() => assert.ok(page.screen.queryByText("Add MCP server") === null, "gone"));
 	assert.deepEqual(page.errors, []);
 });

@@ -10,8 +10,9 @@ export const messages = mcpInspectorPlugin.messages({
 		fileServers: "Servers from the agents' mcp.json files aren't included. Find those in a session's Settings.",
 		loading: "Loading…",
 		servers: "Servers",
+		addServer: "Add MCP server",
 		noServers:
-			"No MCP servers here. Add one in Settings, or for all sessions in ~/.config/pi/server/default/mcp.json (default is this Pi's name). Pi Roam doesn't read ~/.pi/agent/mcp.json, the file of command-line Pi.",
+			"No MCP servers here. Add one, or list them for all sessions in ~/.config/pi/server/default/mcp.json (default is this Pi's name). Pi Roam doesn't read ~/.pi/agent/mcp.json, the file of command-line Pi.",
 		hidden: (count: number) => (count === 1 ? "1 hidden server not shown" : `${count} hidden servers not shown`),
 		tools: "Tools",
 		toolCount: (count: number) => (count === 1 ? "1 tool" : `${count} tools`),
@@ -44,8 +45,9 @@ export const messages = mcpInspectorPlugin.messages({
 			"Server aus den mcp.json-Dateien der Agenten sind nicht enthalten. Sie stehen in den Einstellungen einer Sitzung.",
 		loading: "Lädt …",
 		servers: "Server",
+		addServer: "MCP-Server hinzufügen",
 		noServers:
-			"Hier gibt es keine MCP-Server. Füge einen in den Einstellungen hinzu, oder für alle Sitzungen in ~/.config/pi/server/default/mcp.json (default ist der Name dieses Pi). Pi Roam liest ~/.pi/agent/mcp.json, die Datei von Pi für die Kommandozeile, nicht.",
+			"Hier gibt es keine MCP-Server. Füge einen hinzu, oder liste sie für alle Sitzungen in ~/.config/pi/server/default/mcp.json (default ist der Name dieses Pi) auf. Pi Roam liest ~/.pi/agent/mcp.json, die Datei von Pi für die Kommandozeile, nicht.",
 		hidden: (count: number) =>
 			count === 1 ? "1 ausgeblendeter Server nicht angezeigt" : `${count} ausgeblendete Server nicht angezeigt`,
 		tools: "Tools",

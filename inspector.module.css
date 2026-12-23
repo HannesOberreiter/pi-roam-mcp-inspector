@@ -10,3 +10,10 @@
 .page > * {
 	inline-size: 100%;
 }
+
+/* The whole name, on as many lines as it takes: a row's label is one line, cut at its end. */
+.callName {
+	display: block;
+	overflow-wrap: anywhere;
+	white-space: normal;
+}

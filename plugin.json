@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "hannesoberreiter.mcp-inspector",
+	"version": "0.1.0",
+	"title": "MCP Inspector",
+	"description": "Search the tools of every MCP server you can see in Pi Roam, with their agent call names, server health and listing problems. Read only."
+}

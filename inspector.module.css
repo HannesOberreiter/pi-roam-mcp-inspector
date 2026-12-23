@@ -1,0 +1,12 @@
+/* One readable column; its sections fill it, so their rows line up. */
+.page {
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 45rem;
+	margin-inline: auto;
+	padding-block: 1.5rem 3rem;
+}
+
+.page > * {
+	inline-size: 100%;
+}
